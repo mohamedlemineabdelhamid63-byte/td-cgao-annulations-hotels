@@ -2,6 +2,32 @@
   "seuil_retenu": 37,
   "hotels": {
     "Ensemble": {
+      "par_delai": [
+        {
+          "delai": "0 à 7 jours",
+          "reservations": 19243,
+          "annulations": 1870,
+          "taux_annulation": 0.09717819466819103
+        },
+        {
+          "delai": "8 à 30 jours",
+          "reservations": 18847,
+          "annulations": 5276,
+          "taux_annulation": 0.279938451742983
+        },
+        {
+          "delai": "31 à 90 jours",
+          "reservations": 29436,
+          "annulations": 11136,
+          "taux_annulation": 0.3783122706889523
+        },
+        {
+          "delai": "91 jours et plus",
+          "reservations": 51033,
+          "annulations": 25889,
+          "taux_annulation": 0.5072991985577959
+        }
+      ],
       "indicateurs": {
         "reservations": 118559.0,
         "taux_annulation": 0.3725655580765695,
@@ -851,6 +877,32 @@
       ]
     },
     "Algarve": {
+      "par_delai": [
+        {
+          "delai": "0 à 7 jours",
+          "reservations": 8735,
+          "annulations": 577,
+          "taux_annulation": 0.06605609616485404
+        },
+        {
+          "delai": "8 à 30 jours",
+          "reservations": 6337,
+          "annulations": 1399,
+          "taux_annulation": 0.22076692441218243
+        },
+        {
+          "delai": "31 à 90 jours",
+          "reservations": 8689,
+          "annulations": 2840,
+          "taux_annulation": 0.3268500402808148
+        },
+        {
+          "delai": "91 jours et plus",
+          "reservations": 15904,
+          "annulations": 6294,
+          "taux_annulation": 0.3957494969818913
+        }
+      ],
       "indicateurs": {
         "reservations": 39665.0,
         "taux_annulation": 0.2800958023446363,
@@ -1700,6 +1752,32 @@
       ]
     },
     "Lisbonne": {
+      "par_delai": [
+        {
+          "delai": "0 à 7 jours",
+          "reservations": 10508,
+          "annulations": 1293,
+          "taux_annulation": 0.12304910544347164
+        },
+        {
+          "delai": "8 à 30 jours",
+          "reservations": 12510,
+          "annulations": 3877,
+          "taux_annulation": 0.30991207034372503
+        },
+        {
+          "delai": "31 à 90 jours",
+          "reservations": 20747,
+          "annulations": 8296,
+          "taux_annulation": 0.39986504072878004
+        },
+        {
+          "delai": "91 jours et plus",
+          "reservations": 35129,
+          "annulations": 19595,
+          "taux_annulation": 0.5578012468331008
+        }
+      ],
       "indicateurs": {
         "reservations": 78894.0,
         "taux_annulation": 0.41905594848784444,

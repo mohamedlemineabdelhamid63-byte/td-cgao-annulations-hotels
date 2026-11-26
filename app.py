@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 
+import altair as alt
 import pandas as pd
 import streamlit as st
 
@@ -51,6 +52,22 @@ st.subheader("CA réalisé par mois d’arrivée")
 mensuel = pd.Series(donnees["mensuel"], name="CA réalisé (€)").sort_index()
 mensuel.index = pd.to_datetime(mensuel.index, format="%Y-%m")
 st.line_chart(mensuel, x_label="Mois d’arrivée", y_label="CA réalisé (€)")
+
+st.subheader("Taux d’annulation selon le délai de réservation")
+st.caption("Le délai correspond au nombre de jours entre la réservation et l’arrivée prévue.")
+par_delai = pd.DataFrame(donnees["par_delai"])
+graphique_delai = alt.Chart(par_delai).mark_bar(color="#267889").encode(
+    x=alt.X("delai:N", title="Délai de réservation", sort=par_delai["delai"].tolist()),
+    y=alt.Y("taux_annulation:Q", title="Taux d’annulation",
+            axis=alt.Axis(format=".0%"), scale=alt.Scale(domain=[0, 1])),
+    tooltip=[
+        alt.Tooltip("delai:N", title="Délai"),
+        alt.Tooltip("taux_annulation:Q", title="Taux d’annulation", format=".1%"),
+        alt.Tooltip("annulations:Q", title="Annulations", format=",d"),
+        alt.Tooltip("reservations:Q", title="Réservations", format=",d"),
+    ],
+)
+st.altair_chart(graphique_delai, width="stretch")
 
 st.header("Simulation des relances")
 st.caption(
