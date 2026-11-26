@@ -72,7 +72,8 @@ st.altair_chart(graphique_delai, width="stretch")
 st.header("Simulation des relances")
 st.caption(
     f"{nombre(donnees['reservations_test'])} réservations du test 2017. "
-    f"Le seuil par défaut ({seuil_defaut} %) a été choisi sur les deux hôtels réunis."
+    f"Le seuil par défaut ({seuil_defaut} %) a été choisi sur les arrivées "
+    "d’octobre à décembre 2016, pour les deux hôtels réunis."
 )
 st.session_state.setdefault("seuil", seuil_defaut)
 if st.button("Passer au seuil de 30 %"):
