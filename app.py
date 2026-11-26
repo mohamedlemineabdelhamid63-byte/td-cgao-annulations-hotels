@@ -11,8 +11,7 @@ st.set_page_config(page_title="Annulations hôtelières", layout="wide")
 
 
 @st.cache_data
-def charger_resultats():
-    fichier = Path(__file__).with_name("resultats_hotels.json")
+def charger_resultats(fichier, version):
     return json.loads(fichier.read_text(encoding="utf-8"))
 
 
@@ -24,7 +23,8 @@ def pourcentage(valeur):
     return "—" if valeur is None else f"{nombre(100 * valeur, 1)} %"
 
 
-resultats = charger_resultats()
+fichier_resultats = Path(__file__).with_name("resultats_hotels.json")
+resultats = charger_resultats(fichier_resultats, fichier_resultats.stat().st_mtime_ns)
 hotels = resultats["hotels"]
 seuil_defaut = resultats["seuil_retenu"]
 
