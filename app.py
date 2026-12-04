@@ -26,7 +26,8 @@ def pourcentage(valeur):
 fichier_resultats = Path(__file__).with_name("resultats_hotels.json")
 resultats = charger_resultats(fichier_resultats, fichier_resultats.stat().st_mtime_ns)
 hotels = resultats["hotels"]
-seuil_defaut = resultats["seuil_retenu"]
+seuil_validation = resultats["seuil_retenu"]
+seuil_defaut = 36
 
 st.title("Annulations hôtelières")
 hotel = st.sidebar.selectbox("Hôtel", ["Ensemble", "Algarve", "Lisbonne"])
@@ -72,13 +73,14 @@ st.altair_chart(graphique_delai, width="stretch")
 st.header("Simulation des relances")
 st.caption(
     f"{nombre(donnees['reservations_test'])} réservations du test 2017. "
-    f"Le seuil par défaut ({seuil_defaut} %) a été choisi sur les arrivées "
-    "d’octobre à décembre 2016, pour les deux hôtels réunis."
+    f"Le seuil affiché au départ ({seuil_defaut} %) correspond à une simulation sur 2017 "
+    "pour les deux hôtels réunis. Il donne 61,5 % de rappel et 52,4 % de précision. "
+    f"Le seuil choisi sur la validation de fin 2016 est de {seuil_validation} %."
 )
-st.session_state.setdefault("seuil", seuil_defaut)
+st.session_state.setdefault("seuil_simulation", seuil_defaut)
 if st.button("Passer au seuil de 30 %"):
-    st.session_state["seuil"] = 30
-seuil = st.slider("Seuil de déclenchement", 0, 100, format="%d %%", key="seuil")
+    st.session_state["seuil_simulation"] = 30
+seuil = st.slider("Seuil de déclenchement", 0, 100, format="%d %%", key="seuil_simulation")
 choisi = donnees["seuils"][seuil]
 repere = donnees["seuils"][30]
 
